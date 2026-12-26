@@ -66,7 +66,6 @@
 
 <p align="center">
   <a href="https://github.com/Alireza-Jahanbakhshi/latex-resume-template"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Alireza-Jahanbakhshi/Alireza-Jahanbakhshi/main/assets/work/07-latex-resume-template-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Alireza-Jahanbakhshi/Alireza-Jahanbakhshi/main/assets/work/07-latex-resume-template-light.svg"><img src="https://raw.githubusercontent.com/Alireza-Jahanbakhshi/Alireza-Jahanbakhshi/main/assets/work/07-latex-resume-template-dark.svg" width="49%" alt="latex-resume-template — Template, LaTeX"></picture></a>
-  <a href="https://ilda-co.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Alireza-Jahanbakhshi/Alireza-Jahanbakhshi/main/assets/work/08-ilda-tavan-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Alireza-Jahanbakhshi/Alireza-Jahanbakhshi/main/assets/work/08-ilda-tavan-light.svg"><img src="https://raw.githubusercontent.com/Alireza-Jahanbakhshi/Alireza-Jahanbakhshi/main/assets/work/08-ilda-tavan-dark.svg" width="49%" alt="Ilda Tavan — Website, Live"></picture></a>
 </p>
 
 <!-- WORK:END -->

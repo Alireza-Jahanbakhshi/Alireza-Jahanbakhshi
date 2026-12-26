@@ -88,8 +88,7 @@ order on the page. Each entry supports:
 | `title` | no | Display name if different from the repo name |
 
 Your own website or anything that is not a GitHub repo can be pinned too — use
-`title`, `url`, `desc` instead of `repo` (the *Ilda Tavan* website entry in the
-config is an example).
+`title`, `url`, `desc` instead of `repo`.
 
 - **Reorder or remove entries** → pin a different set.
 - **Leave `"pinned": []`** → the script automatically picks the top 6 non-fork
