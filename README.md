@@ -69,24 +69,4 @@
   <a href="https://ilda-co.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work/08-ilda-tavan-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/work/08-ilda-tavan-light.svg"><img src="./assets/work/08-ilda-tavan-dark.svg" width="49%" alt="Ilda Tavan — Website, Live"></picture></a>
 </p>
 
-<p align="center">
-  <sub>More on GitHub: <a href="https://github.com/Alireza-Jahanbakhshi/avr-utils"><code>avr-utils</code></a> — AVR development toolkit for VS Code: fast builds, uploads, serial monitoring…</sub>
-</p>
-
 <!-- WORK:END -->
-
-## Toolkit
-
-| Ref | Layer | What I work with |
-| :-- | :-- | :-- |
-| `U1` | Firmware & Hardware | C · C++ · bare-metal drivers · UART, SPI, I2C · schematic & PCB design · bring-up |
-| `U2` | Software Development | Rust · Python · Dart / Flutter · JavaScript / TypeScript · desktop apps & tooling |
-| `U3` | AI & Data | Python for AI · Jupyter · LLM integration · data analysis · interactive guides |
-| `U4` | Networking | TCP/IP · socket programming · serial communication · network troubleshooting |
-| `U5` | Workflow | Git · Make / CMake · automation with Python · LaTeX & technical writing |
-
----
-
-<p align="center">
-  <sub>All other graphics are generated as SVG by <a href="./scripts/generate.py"><code>scripts/generate.py</code></a> — Python standard library only, no external widgets. Refreshed every few hours by <a href="./.github/workflows/update-profile.yml">GitHub Actions</a>.</sub>
-</p>

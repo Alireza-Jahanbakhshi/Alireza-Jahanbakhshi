@@ -662,7 +662,7 @@ def render_card(entry: dict, index: int, p: dict) -> str:
 '''
 
 
-def render_work_section(entries: list, unpinned: list) -> str:
+def render_work_section(entries: list) -> str:
     blocks = [WORK_START]
     for start in range(0, len(entries), 2):
         pair = entries[start:start + 2]
@@ -677,15 +677,6 @@ def render_work_section(entries: list, unpinned: list) -> str:
                 f'<img src="./assets/work/{slug}-dark.svg" width="49%" alt="{esc_html(alt)}"></picture></a>'
             )
         blocks.append('<p align="center">\n' + "\n".join(anchors) + '\n</p>')
-    if unpinned:
-        parts = []
-        for repo in unpinned:
-            name = esc_html(repo.get("name") or "")
-            url = esc_html(repo.get("html_url") or "")
-            desc = truncate(repo.get("description") or "", 82)
-            extra = f" — {esc_html(desc)}" if desc else ""
-            parts.append(f'<a href="{url}"><code>{name}</code></a>{extra}')
-        blocks.append('<p align="center">\n  <sub>More on GitHub: ' + " &nbsp;·&nbsp; ".join(parts) + '</sub>\n</p>')
     blocks.append(WORK_END)
     return "\n\n".join(blocks) + "\n"
 
@@ -746,7 +737,7 @@ def build(cfg: dict, snap: dict, dry_run: bool = False) -> list:
 
     # README "Selected work" section is generated; everything else is hand-edited.
     if README_PATH.exists():
-        section = render_work_section(entries, unpinned)
+        section = render_work_section(entries)
         new_readme = update_readme_section(README_PATH.read_text(encoding="utf-8"), section)
         apply("README.md", new_readme)
 

@@ -35,10 +35,10 @@ whenever `profile.config.json` or `scripts/` changes. On each run it:
 
 What that means in practice:
 
-- **Add a new repository** → it appears automatically under *More on GitHub*
-  (or in the pinned cards if you add it to `pinned`). Nothing else to edit.
-- **Edit a repository description** → pinned cards and the *More on GitHub* line
-  pick up the new text on the next run (unless you set a manual `"desc"` override).
+- **Add a new repository** → add it to `pinned` in `profile.config.json`; the
+  workflow builds its card automatically.
+- **Edit a repository description** → its pinned card picks up the new text on
+  the next run (unless you set a manual `"desc"` override).
 - **Stars, forks, followers** → refresh automatically.
 - **Contributions** → the PCB pads update automatically.
 
@@ -83,7 +83,7 @@ config is an example).
 - **Reorder or remove entries** → pin a different set.
 - **Leave `"pinned": []`** → the script automatically picks the top 6 non-fork
   repositories by stars.
-- Everything not pinned is listed automatically under *More on GitHub*.
+- Only the repositories in `"pinned"` are shown on the README.
 - Do not hand-edit the README between `<!-- WORK:START -->` and
   `<!-- WORK:END -->`; `scripts/generate.py` rewrites that block on every run.
 
@@ -125,7 +125,7 @@ circuit settings (chip label, themes) in `.github/workflows/update-profile.yml`.
 
 | Path | Purpose |
 | :-- | :-- |
-| `README.md` | The profile page (light/dark pictures, contribution circuit, telemetry, 2-column project cards, toolkit) |
+| `README.md` | The profile page (hero, link pills, contribution circuit, telemetry, 2-column project cards) |
 | `profile.config.json` | Editable copy, hero chips, **pinned repos list**, accents |
 | `scripts/generate.py` | Draws the hero, pills, telemetry and project cards; rewrites the README work block |
 | `assets/hero-*.svg` | Code-drawn banner with MCU pinout and live signal traces |
