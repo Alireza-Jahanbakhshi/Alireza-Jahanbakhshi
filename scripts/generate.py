@@ -210,9 +210,17 @@ def collect(username: str, offline: bool) -> dict:
 # --------------------------------------------------------------------------- #
 
 
+def coding_since(cfg: dict, snap: dict, profile: dict) -> str:
+    """Year shown in the hero and telemetry strip (configurable, defaults to GitHub join year)."""
+    value = cfg.get("coding_since")
+    if value:
+        return str(value)
+    return (profile.get("created_at") or "2022")[:4]
+
+
 def render_hero(cfg: dict, snap: dict, p: dict) -> str:
     W, H = 1200, 420
-    created_year = (snap.get("profile", {}).get("created_at") or "2022")[:4]
+    created_year = coding_since(cfg, snap, snap.get("profile", {}))
 
     cx, cy = 972, 196
     body = 132
@@ -406,14 +414,14 @@ def render_pill(label: str, icon: str, p: dict) -> str:
 # --------------------------------------------------------------------------- #
 
 
-def render_telemetry(snap: dict, p: dict) -> str:
+def render_telemetry(cfg: dict, snap: dict, p: dict) -> str:
     W, H = 1000, 146
     profile = snap.get("profile", {})
     repos = snap.get("repos", [])
     own = [r for r in repos if r.get("name") != (profile.get("login") or "")]
     stars = sum(int(r.get("stargazers_count") or 0) for r in own)
     forks = sum(int(r.get("forks_count") or 0) for r in own)
-    created_year = (profile.get("created_at") or "2022")[:4]
+    created_year = coding_since(cfg, snap, profile)
     cells = [
         ("REPOSITORIES", f"{int(profile.get('public_repos') or len(own)):02d}"),
         ("STARS EARNED", str(stars)),
@@ -701,7 +709,7 @@ def build(cfg: dict, snap: dict, dry_run: bool = False) -> list:
     for theme in ("dark", "light"):
         p = palette(theme)
         outputs[Path(f"assets/hero-{theme}.svg")] = render_hero(cfg, snap, p)
-        outputs[Path(f"assets/telemetry-{theme}.svg")] = render_telemetry(snap, p)
+        outputs[Path(f"assets/telemetry-{theme}.svg")] = render_telemetry(cfg, snap, p)
         for slug, label, icon in (("website", "WEBSITE", "globe"), ("linkedin", "LINKEDIN", "linkedin"), ("github", "GITHUB", "github")):
             outputs[Path(f"assets/links/{slug}-{theme}.svg")] = render_pill(label, icon, p)
 

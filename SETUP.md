@@ -113,7 +113,8 @@ python scripts/generate.py --check    # exit 1 if committed assets are stale (wr
 
 The generator uses **Python 3 standard library only** — no `pip install`, no
 Node, no external image hosts. Palettes live near the top of
-`scripts/generate.py`. The hero copy, link labels, and pinned list live in
+`scripts/generate.py`. The hero copy, link labels, `"coding_since"` year (shown
+in the hero and telemetry strip) and pinned list live in
 `profile.config.json`.
 
 Note: `assets/circuit-*.svg` come from the GitHub Action step, so the local
