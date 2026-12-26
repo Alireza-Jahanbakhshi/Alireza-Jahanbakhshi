@@ -662,7 +662,16 @@ def render_card(entry: dict, index: int, p: dict) -> str:
 '''
 
 
-def render_work_section(entries: list) -> str:
+def raw_base(cfg: dict) -> str:
+    """Public base URL for README assets (raw.githubusercontent.com avoids GitHub's /raw redirect)."""
+    base = cfg.get("raw_base")
+    if not base:
+        user = cfg.get("username", "")
+        base = f"https://raw.githubusercontent.com/{user}/{user}/main"
+    return base.rstrip("/")
+
+
+def render_work_section(entries: list, base: str) -> str:
     blocks = [WORK_START]
     for start in range(0, len(entries), 2):
         pair = entries[start:start + 2]
@@ -672,9 +681,9 @@ def render_work_section(entries: list) -> str:
             alt = f"{entry['title']} — {entry['category']}, {entry['stack']}"
             anchors.append(
                 f'  <a href="{esc_html(entry["url"])}"><picture>'
-                f'<source media="(prefers-color-scheme: dark)" srcset="./assets/work/{slug}-dark.svg">'
-                f'<source media="(prefers-color-scheme: light)" srcset="./assets/work/{slug}-light.svg">'
-                f'<img src="./assets/work/{slug}-dark.svg" width="49%" alt="{esc_html(alt)}"></picture></a>'
+                f'<source media="(prefers-color-scheme: dark)" srcset="{base}/assets/work/{slug}-dark.svg">'
+                f'<source media="(prefers-color-scheme: light)" srcset="{base}/assets/work/{slug}-light.svg">'
+                f'<img src="{base}/assets/work/{slug}-dark.svg" width="49%" alt="{esc_html(alt)}"></picture></a>'
             )
         blocks.append('<p align="center">\n' + "\n".join(anchors) + '\n</p>')
     blocks.append(WORK_END)
@@ -737,7 +746,7 @@ def build(cfg: dict, snap: dict, dry_run: bool = False) -> list:
 
     # README "Selected work" section is generated; everything else is hand-edited.
     if README_PATH.exists():
-        section = render_work_section(entries)
+        section = render_work_section(entries, raw_base(cfg))
         new_readme = update_readme_section(README_PATH.read_text(encoding="utf-8"), section)
         apply("README.md", new_readme)
 

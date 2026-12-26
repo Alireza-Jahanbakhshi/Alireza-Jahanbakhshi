@@ -61,6 +61,20 @@ By default the PCB shows public contributions only.
    private contribution counts are included (only per-day totals are stored in
    `data/snapshot.json`; no private repository names or code).
 
+### Optional: show only the README on your profile page
+
+GitHub decides what appears around the README (sidebar, pinned repos, contribution graph). The README itself cannot hide those sections. The only native switch is:
+
+1. Go to [github.com/settings/profile](https://github.com/settings/profile).
+2. Under **Contributions & Activity**, enable **Make profile private and hide activity**.
+3. Click **Update preferences**.
+
+With that enabled, your README, bio and profile picture stay public while GitHub hides
+**Popular/Pinned repositories**, the contribution graph, activity overview, achievements,
+followers and the other profile tabs. The profile page then shows just your README.
+(Note: it is an account-wide privacy setting; visitors will no longer see your
+native contribution graph or pinned repo list.)
+
 ## 3. Pick your pinned repositories
 
 Edit `profile.config.json` → the `"pinned"` array. Order in the array is the
@@ -120,6 +134,12 @@ in the hero and telemetry strip) and pinned list live in
 Note: `assets/circuit-*.svg` come from the GitHub Action step, so the local
 script does not touch them. Run the workflow on GitHub after changing the
 circuit settings (chip label, themes) in `.github/workflows/update-profile.yml`.
+
+README images use direct `raw.githubusercontent.com/.../main/assets/...` URLs
+instead of relative paths, so browsers skip GitHub's `/raw/` redirect and cards
+load more reliably. If you rename the account, repo or default branch, add a
+`"raw_base"` field to `profile.config.json` (for example
+`"https://raw.githubusercontent.com/<user>/<user>/main"`) and rerun the script.
 
 ## What is in this repo
 
