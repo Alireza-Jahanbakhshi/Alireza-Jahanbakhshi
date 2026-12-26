@@ -90,10 +90,10 @@ config is an example).
 ## 4. Update the GitHub bio (recommended)
 
 Go to [github.com/settings/profile](https://github.com/settings/profile) → **Bio**
-and paste (105 characters, limit is 160):
+and paste (limit is 160 characters):
 
 ```text
-Embedded Engineer · Firmware & Hardware · Building firmware, PCB tooling and open-source developer tools.
+Embedded Engineer · Firmware · Software · AI · Networks — building reliable systems from hardware to application.
 ```
 
 While you are there:

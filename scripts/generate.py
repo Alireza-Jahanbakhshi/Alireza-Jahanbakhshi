@@ -287,7 +287,7 @@ def render_hero(cfg: dict, snap: dict, p: dict) -> str:
 
     meta_role = f"{cfg.get('role', '')}  /  {cfg.get('focus', '')}".upper()
     top_url = f"github.com/{cfg.get('username', '')}"
-    status_text = f"EST. {esc(created_year)}  ·  OPEN SOURCE"
+    status_text = f"EST. {esc(created_year)}  ·  ENGINEERING"
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(cfg.get('name', ''))} - {esc(meta_role)}">
   <defs>

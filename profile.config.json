@@ -1,15 +1,15 @@
 {
   "username": "Alireza-Jahanbakhshi",
   "name": "Alireza Jahanbakhshi",
-  "role": "Embedded Engineer",
-  "focus": "Firmware & Hardware",
-  "tagline": "Firmware, hardware, and the tools in between.",
+  "role": "Engineer",
+  "focus": "Firmware · Software · AI · Networks",
+  "tagline": "Engineering reliable systems from hardware to application.",
   "website": "https://ilda-co.com/",
   "linkedin": "https://www.linkedin.com/in/alireza-jahanbakhshi/",
-  "hero_skills": ["FIRMWARE", "HARDWARE", "SOFTWARE", "OPEN SOURCE"],
+  "hero_skills": ["FIRMWARE", "SOFTWARE", "AI", "NETWORKS", "HARDWARE"],
   "chip": {
-    "left": ["FIRMWARE", "HARDWARE", "SOFTWARE"],
-    "right": ["TOOLS", "DESIGN", "OPEN SOURCE"]
+    "left": ["FIRMWARE", "SOFTWARE", "AI"],
+    "right": ["HARDWARE", "NETWORKS", "SYSTEMS"]
   },
   "pinned": [
     {"repo": "COMedy", "category": "Software", "stack": "Rust · egui", "tag": "SOFTWARE · RUST", "accent": "copper"},

@@ -79,10 +79,11 @@
 
 | Ref | Layer | What I work with |
 | :-- | :-- | :-- |
-| `U1` | Firmware | C · C++ · Rust · bare-metal drivers · UART, SPI, I2C · debugging |
-| `U2` | Hardware | Schematic capture · PCB layout · Altium Designer · bring-up & measurement |
-| `U3` | Software | Dart / Flutter · JavaScript / TypeScript · Python · desktop tooling |
-| `U4` | Workflow | Git · Make / CMake · Python automation · LaTeX & technical writing |
+| `U1` | Firmware & Hardware | C · C++ · bare-metal drivers · UART, SPI, I2C · schematic & PCB design · bring-up |
+| `U2` | Software Development | Rust · Python · Dart / Flutter · JavaScript / TypeScript · desktop apps & tooling |
+| `U3` | AI & Data | Python for AI · Jupyter · LLM integration · data analysis · interactive guides |
+| `U4` | Networking | TCP/IP · socket programming · serial communication · network troubleshooting |
+| `U5` | Workflow | Git · Make / CMake · automation with Python · LaTeX & technical writing |
 
 ---
 
