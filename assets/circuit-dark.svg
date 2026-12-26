@@ -6,7 +6,7 @@
 <circle cx="19.0" cy="205.0" r="6.2" fill="none" stroke="#b8963e" stroke-width="1.6" opacity="0.82"/><circle cx="19.0" cy="205.0" r="3.2" fill="#0a0b0d"/>
 <circle cx="1001.0" cy="205.0" r="6.2" fill="none" stroke="#b8963e" stroke-width="1.6" opacity="0.82"/><circle cx="1001.0" cy="205.0" r="3.2" fill="#0a0b0d"/>
 <text x="156.0" y="34" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="13" font-weight="600" fill="#e6e6e3">@Alireza-Jahanbakhshi</text>
-<text x="983.9" y="34" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="12" fill="#84878c">11 contributions</text>
+<text x="983.9" y="34" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="12" fill="#84878c">15 contributions</text>
 <text x="187.4" y="59" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#84878c">Jan</text>
 <text x="250.2" y="59" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#84878c">Feb</text>
 <text x="313.0" y="59" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#84878c">Mar</text>
@@ -37,7 +37,8 @@
 <rect x="98.3" y="71.8" width="3.4" height="7" rx="0.5" fill="#9ea4ad"/><rect x="98.3" y="166.8" width="3.4" height="7" rx="0.5" fill="#9ea4ad"/><rect x="27.0" y="143.2" width="7" height="3.4" rx="0.5" fill="#9ea4ad"/><rect x="122.0" y="143.2" width="7" height="3.4" rx="0.5" fill="#9ea4ad"/>
 <rect x="109.3" y="71.8" width="3.4" height="7" rx="0.5" fill="#9ea4ad"/><rect x="109.3" y="166.8" width="3.4" height="7" rx="0.5" fill="#9ea4ad"/><rect x="27.0" y="154.2" width="7" height="3.4" rx="0.5" fill="#9ea4ad"/><rect x="122.0" y="154.2" width="7" height="3.4" rx="0.5" fill="#9ea4ad"/>
 <rect x="34.0" y="78.8" width="88.0" height="88.0" rx="4" fill="#0e0f11" stroke="#b8963e" stroke-width="1.1"/><circle cx="46.0" cy="90.8" r="2.6" fill="#b8963e" opacity="0.85"/><text x="78.0" y="115.8" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="9.5" fill="#84878c">U1 // QFP</text><text x="78.0" y="131.8" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" font-weight="700" fill="#f0f0ec">ALIREZA</text><text x="78.0" y="147.8" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="9.5" fill="#b8963e">2026</text>
-<line x1="695.5" y1="138.6" x2="695.5" y2="154.2" stroke="#5c4d24" stroke-width="2.4"/>
+<line x1="695.5" y1="138.6" x2="695.5" y2="154.2" stroke="#322e24" stroke-width="1.6"/>
+<line x1="962.4" y1="169.9" x2="978.1" y2="169.9" stroke="#5c4d24" stroke-width="2.4"/>
 <path d="M 129.0 100.8 L 145.0 100.8 L 149.2 91.5 L 978.1 91.5" pathLength="1000" fill="none" stroke="#f5cf6b" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.18" class="pcb-pulse-halo" style="animation-duration:4.80s;animation-delay:-0.35s"/>
 <path d="M 129.0 100.8 L 145.0 100.8 L 149.2 91.5 L 978.1 91.5" pathLength="1000" fill="none" stroke="#f5cf6b" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.58" class="pcb-pulse-body" style="animation-duration:4.80s;animation-delay:-0.35s"/>
 <path d="M 129.0 100.8 L 145.0 100.8 L 149.2 91.5 L 978.1 91.5" pathLength="1000" fill="none" stroke="#f5cf6b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.98" class="pcb-pulse-head" style="animation-duration:4.80s;animation-delay:-0.35s"/>
@@ -289,9 +290,8 @@
 <circle cx="695.5" cy="91.5" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <circle cx="695.5" cy="107.2" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <circle cx="695.5" cy="122.8" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
-<rect x="689.8" y="134.2" width="11.6" height="8.8" rx="1.6" fill="#9ea4ad" opacity="0.85"/><rect x="691.9" y="134.5" width="7.2" height="8.2" rx="0.9" fill="#8a702d"/>
-<circle cx="695.5" cy="154.2" r="7.1" fill="#f0cb66" opacity="0.22"/>
-<circle cx="695.5" cy="154.2" r="5.9" fill="#f0cb66"/><circle cx="695.5" cy="154.2" r="2.1" fill="#141517" opacity="0.45"/>
+<rect x="689.8" y="134.8" width="11.6" height="7.6" rx="1.6" fill="#9ea4ad" opacity="0.65"/><rect x="691.9" y="135.1" width="7.2" height="7.0" rx="0.9" fill="#594a22"/>
+<circle cx="695.5" cy="154.2" r="5.2" fill="#c29b38"/><circle cx="695.5" cy="154.2" r="1.8" fill="#141517" opacity="0.7"/>
 <circle cx="695.5" cy="169.9" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <circle cx="711.2" cy="75.8" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <circle cx="711.2" cy="91.5" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
@@ -408,21 +408,19 @@
 <circle cx="962.4" cy="75.8" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <circle cx="962.4" cy="91.5" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <circle cx="962.4" cy="107.2" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
-<circle cx="962.4" cy="122.8" r="7.1" fill="#f0cb66" opacity="0.22"/>
-<circle cx="962.4" cy="122.8" r="5.9" fill="#f0cb66"/><circle cx="962.4" cy="122.8" r="2.1" fill="#141517" opacity="0.45"/>
+<rect x="956.6" y="118.4" width="11.6" height="8.8" rx="1.6" fill="#9ea4ad" opacity="0.85"/><rect x="958.8" y="118.7" width="7.2" height="8.2" rx="0.9" fill="#8a702d"/>
 <circle cx="962.4" cy="138.6" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <circle cx="962.4" cy="154.2" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
-<circle cx="962.4" cy="169.9" r="7.1" fill="#f0cb66" opacity="0.22"/>
-<circle cx="962.4" cy="169.9" r="5.9" fill="#f0cb66"/><circle cx="962.4" cy="169.9" r="2.1" fill="#141517" opacity="0.45"/>
+<circle cx="962.4" cy="169.9" r="5.2" fill="#c29b38"/><circle cx="962.4" cy="169.9" r="1.8" fill="#141517" opacity="0.7"/>
 <circle cx="978.1" cy="75.8" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
-<circle cx="978.1" cy="91.5" r="7.1" fill="#f0cb66" opacity="0.22"/>
-<circle cx="978.1" cy="91.5" r="5.9" fill="#f0cb66"/><circle cx="978.1" cy="91.5" r="2.1" fill="#141517" opacity="0.45"/>
+<rect x="972.4" y="87.0" width="11.6" height="8.8" rx="1.6" fill="#9ea4ad" opacity="0.85"/><rect x="974.5" y="87.3" width="7.2" height="8.2" rx="0.9" fill="#8a702d"/>
 <circle cx="978.1" cy="107.2" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <circle cx="978.1" cy="122.8" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <circle cx="978.1" cy="138.6" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <circle cx="978.1" cy="154.2" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
-<circle cx="978.1" cy="169.9" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
-<text x="156.0" y="199.5" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.2" fill="#84878c">5 active days  ·  longest streak 2d</text>
+<circle cx="978.1" cy="169.9" r="7.1" fill="#f0cb66" opacity="0.22"/>
+<circle cx="978.1" cy="169.9" r="5.9" fill="#f0cb66"/><circle cx="978.1" cy="169.9" r="2.1" fill="#141517" opacity="0.45"/>
+<text x="156.0" y="199.5" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.2" fill="#84878c">6 active days  ·  longest streak 2d</text>
 <text x="861.9" y="199.5" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10" fill="#84878c">Less</text>
 <circle cx="896.65" cy="195.75" r="2.2" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <rect x="904.9" y="192.45" width="9.5" height="6.6" rx="1.2" fill="#9ea4ad" opacity="0.65"/><rect x="906.70" y="192.75" width="5.9" height="6.0" rx="0.7" fill="#594a22"/>
