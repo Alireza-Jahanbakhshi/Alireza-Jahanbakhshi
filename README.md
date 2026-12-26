@@ -9,9 +9,11 @@
 
 <p align="center">
   <picture>
+    <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/hero-mobile-dark.svg">
+    <source media="(max-width: 720px) and (prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/hero-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/hero-light.svg">
-    <img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/hero-dark.svg" width="100%" alt="Alireza Jahanbakhshi — Embedded Engineer, Firmware &amp; Hardware">
+    <img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/hero-dark.svg" width="100%" alt="Alireza Jahanbakhshi — Engineer, Firmware · Software · AI · Networks">
   </picture>
 </p>
 
@@ -27,6 +29,8 @@
 
 <p align="center">
   <picture>
+    <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/circuit-mobile-dark.svg">
+    <source media="(max-width: 720px) and (prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/circuit-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/circuit-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/circuit-light.svg">
     <img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/circuit-dark.svg" width="100%" alt="PCB-style contribution graph — each pad is a day from the last year of contributions">
@@ -39,6 +43,8 @@
 
 <p align="center">
   <picture>
+    <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/telemetry-mobile-dark.svg">
+    <source media="(max-width: 720px) and (prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/telemetry-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/telemetry-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/telemetry-light.svg">
     <img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/telemetry-dark.svg" width="100%" alt="Bench telemetry — repositories, stars, forks, followers and start year">
@@ -50,22 +56,22 @@
 <!-- WORK:START -->
 
 <p align="center">
-  <a href="https://github.com/Alireza-Jahanbakhshi/COMedy"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/01-comedy-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/01-comedy-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/01-comedy-dark.svg" width="49%" alt="COMedy — Software, Rust · egui"></picture></a>
-  <a href="https://github.com/Alireza-Jahanbakhshi/embedded"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/02-embedded-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/02-embedded-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/02-embedded-dark.svg" width="49%" alt="embedded — Firmware, C · AVR"></picture></a>
+  <a href="https://github.com/Alireza-Jahanbakhshi/COMedy"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/01-comedy-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/01-comedy-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/01-comedy-dark.svg" width="392" alt="COMedy — Software, Rust · egui"></picture></a>
+  <a href="https://github.com/Alireza-Jahanbakhshi/embedded"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/02-embedded-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/02-embedded-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/02-embedded-dark.svg" width="392" alt="embedded — Firmware, C · AVR"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Alireza-Jahanbakhshi/aurora-sounds"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/03-aurora-sounds-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/03-aurora-sounds-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/03-aurora-sounds-dark.svg" width="49%" alt="aurora-sounds — Software, Dart · Flutter"></picture></a>
-  <a href="https://github.com/Alireza-Jahanbakhshi/ai-skills"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/04-ai-skills-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/04-ai-skills-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/04-ai-skills-dark.svg" width="49%" alt="ai-skills — AI &amp; Data, Python · Jupyter"></picture></a>
+  <a href="https://github.com/Alireza-Jahanbakhshi/aurora-sounds"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/03-aurora-sounds-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/03-aurora-sounds-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/03-aurora-sounds-dark.svg" width="392" alt="aurora-sounds — Software, Dart · Flutter"></picture></a>
+  <a href="https://github.com/Alireza-Jahanbakhshi/ai-skills"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/04-ai-skills-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/04-ai-skills-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/04-ai-skills-dark.svg" width="392" alt="ai-skills — AI &amp; Data, Python · Jupyter"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Alireza-Jahanbakhshi/persian-latex-guide-and-examples"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/05-persian-latex-guide-and-examples-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/05-persian-latex-guide-and-examples-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/05-persian-latex-guide-and-examples-dark.svg" width="49%" alt="persian-latex-guide-and-examples — Docs, LaTeX · XePersian"></picture></a>
-  <a href="https://github.com/Alireza-Jahanbakhshi/pcb-template-project"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/06-pcb-template-project-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/06-pcb-template-project-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/06-pcb-template-project-dark.svg" width="49%" alt="pcb-template-project — Hardware, Altium · PCB"></picture></a>
+  <a href="https://github.com/Alireza-Jahanbakhshi/persian-latex-guide-and-examples"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/05-persian-latex-guide-and-examples-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/05-persian-latex-guide-and-examples-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/05-persian-latex-guide-and-examples-dark.svg" width="392" alt="persian-latex-guide-and-examples — Docs, LaTeX · XePersian"></picture></a>
+  <a href="https://github.com/Alireza-Jahanbakhshi/pcb-template-project"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/06-pcb-template-project-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/06-pcb-template-project-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/06-pcb-template-project-dark.svg" width="392" alt="pcb-template-project — Hardware, Altium · PCB"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Alireza-Jahanbakhshi/latex-resume-template"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/07-latex-resume-template-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/07-latex-resume-template-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/07-latex-resume-template-dark.svg" width="49%" alt="latex-resume-template — Template, LaTeX"></picture></a>
+  <a href="https://github.com/Alireza-Jahanbakhshi/latex-resume-template"><picture><source media="(prefers-color-scheme: dark)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/07-latex-resume-template-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/07-latex-resume-template-light.svg"><img src="https://alireza-jahanbakhshi.github.io/Alireza-Jahanbakhshi/assets/work/07-latex-resume-template-dark.svg" width="392" alt="latex-resume-template — Template, LaTeX"></picture></a>
 </p>
 
 <!-- WORK:END -->

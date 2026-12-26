@@ -17,6 +17,7 @@ MatinBodaghi/github-profile-circuit action in .github/workflows/update-profile.y
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -24,6 +25,7 @@ import sys
 import textwrap
 import urllib.parse
 import urllib.request
+from datetime import date, timedelta
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
@@ -185,6 +187,121 @@ def fetch_repos(username: str, token: str) -> list:
     return [repo for repo in repos if not repo.get("private")]
 
 
+def parse_contribution_html(page: str) -> list:
+    """Parse GitHub's public contribution calendar fragment (no token, public days only)."""
+    tips = {}
+    for m in re.finditer(r'<tool-tip[^>]*\bfor="([^"]+)"[^>]*>(.*?)</tool-tip>', page, re.S):
+        tips[m.group(1)] = " ".join(re.sub(r"<[^>]+>", "", html.unescape(m.group(2))).split())
+    days = []
+    for m in re.finditer(r'<td\b([^>]*data-date="([^"]+)"[^>]*)>', page):
+        attrs, day = m.group(1), m.group(2)
+        level_m = re.search(r'data-level="(\d+)"', attrs)
+        id_m = re.search(r'\bid="([^"]+)"', attrs)
+        tip = tips.get(id_m.group(1), "") if id_m else ""
+        count_m = re.search(r'([\d,]+)\s+contributions?\b', tip)
+        count = int(count_m.group(1).replace(",", "")) if count_m else 0
+        days.append({
+            "date": day,
+            "count": count,
+            "level": int(level_m.group(1)) if level_m else (1 if count else 0),
+        })
+    if not days:
+        raise RuntimeError("public contribution calendar returned no cells")
+    return days
+
+
+def build_weeks(days: list) -> list:
+    by_date = {}
+    for d in days:
+        dt = date.fromisoformat(d["date"])
+        by_date[dt] = {
+            "date": d["date"],
+            "count": int(d.get("count") or 0),
+            "level": int(d.get("level") or 0),
+        }
+    if not by_date:
+        return []
+    sunday = lambda x: (x.weekday() + 1) % 7
+    dmin, dmax = min(by_date), max(by_date)
+    start = dmin - timedelta(days=sunday(dmin))
+    end = dmax + timedelta(days=6 - sunday(dmax))
+    weeks, cur = [], start
+    while cur <= end:
+        week = []
+        for _ in range(7):
+            cell = by_date.get(cur)
+            if cell is None:
+                cell = {"date": cur.isoformat(), "count": 0, "level": 0}
+            if cell["count"] > 0 and cell["level"] < 1:
+                cell["level"] = 1
+            week.append(cell)
+            cur += timedelta(days=1)
+        weeks.append(week)
+    return weeks
+
+
+def fetch_public_contributions(username: str) -> dict:
+    page = http_get(f"https://github.com/users/{urllib.parse.quote(username)}/contributions", accept="text/html")
+    return {"source": "public-html", "weeks": build_weeks(parse_contribution_html(page))}
+
+
+GRAPHQL_LEVELS = {
+    "NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2,
+    "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4,
+}
+
+
+def fetch_contributions_graphql(username: str, token: str) -> dict:
+    """Same public GraphQL calendar the circuit action uses (no private repo details)."""
+    query = (
+        "query($login:String!){user(login:$login){contributionsCollection{"
+        "contributionCalendar{weeks{contributionDays{date contributionCount contributionLevel}}}}}}"
+    )
+    payload = json.dumps({"query": query, "variables": {"login": username}}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "User-Agent": UA,
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {token}",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if data.get("errors"):
+        raise RuntimeError(str(data["errors"][0].get("message", "GraphQL error")))
+    calendar = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    days = []
+    for week in calendar["weeks"]:
+        for d in week["contributionDays"]:
+            days.append({
+                "date": d["date"],
+                "count": int(d["contributionCount"]),
+                "level": GRAPHQL_LEVELS.get(d.get("contributionLevel"), 0),
+            })
+    return {"source": "graphql-public", "weeks": build_weeks(days)}
+
+
+def contribution_stats(weeks: list) -> dict:
+    days = [d for w in weeks for d in w]
+    counts = [int(d.get("count") or 0) for d in days]
+    longest = cur = 0
+    for c in counts:
+        if c > 0:
+            cur += 1
+            longest = max(longest, cur)
+        else:
+            cur = 0
+    return {
+        "total": sum(counts),
+        "active_days": sum(1 for c in counts if c > 0),
+        "longest_streak": longest,
+        "peak": max(counts) if counts else 0,
+    }
+
+
 def collect(username: str, offline: bool) -> dict:
     snapshot = None
     if SNAPSHOT_PATH.exists():
@@ -196,10 +313,24 @@ def collect(username: str, offline: bool) -> dict:
 
     token = os.environ.get("GITHUB_TOKEN") or ""
     try:
-        return {
-            "profile": fetch_profile(username, token),
-            "repos": fetch_repos(username, token),
-        }
+        profile = fetch_profile(username, token)
+        repos = fetch_repos(username, token)
+        contributions = None
+        if token:
+            try:
+                contributions = fetch_contributions_graphql(username, token)
+            except Exception as exc:  # noqa: BLE001 - fall back to the public HTML calendar
+                print(f"warning: GraphQL calendar failed ({exc}); trying public HTML", file=sys.stderr)
+        if contributions is None:
+            try:
+                contributions = fetch_public_contributions(username)
+            except Exception as exc:  # noqa: BLE001 - keep the mobile circuit fresh from snapshot data
+                if snapshot and snapshot.get("contributions"):
+                    print(f"warning: contribution fetch failed ({exc}); using snapshot", file=sys.stderr)
+                    contributions = snapshot["contributions"]
+                else:
+                    raise
+        return {"profile": profile, "repos": repos, "contributions": contributions}
     except Exception as exc:  # noqa: BLE001 - fall back to the committed snapshot
         if snapshot:
             print(f"warning: live fetch failed ({exc}); using data/snapshot.json", file=sys.stderr)
@@ -379,6 +510,97 @@ def render_hero(cfg: dict, snap: dict, p: dict) -> str:
 '''
 
 
+def wrap_text_lines(text: str, width: int) -> list:
+    lines = textwrap.wrap(" ".join((text or "").split()), width=width, break_long_words=False, break_on_hyphens=False)
+    return lines or [""]
+
+
+def render_hero_mobile(cfg: dict, snap: dict, p: dict) -> str:
+    W = 480
+    created_year = coding_since(cfg, snap, snap.get("profile", {}))
+    role = (cfg.get("role") or "Engineer").upper()
+    focus = (cfg.get("focus") or "").upper()
+    tagline_lines = wrap_text_lines(cfg.get("tagline", ""), 34)[:2]
+
+    pills = []
+    px, py = 22.0, 280.0
+    max_x = W - 22.0
+    for label in cfg.get("hero_skills", []):
+        w = len(label) * 7.55 + 28.0
+        if px + w > max_x and px > 22.0:
+            px, py = 22.0, py + 36.0
+        pills.append(
+            f'<rect x="{fmt(px)}" y="{fmt(py)}" width="{fmt(w)}" height="28" rx="14" fill="{p["panel2"]}" stroke="{p["line"]}" stroke-width="1"/>'
+            f'<text x="{fmt(px + w / 2)}" y="{fmt(py + 18.3)}" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="600" letter-spacing="1.0" fill="{p["muted"]}">{esc(label)}</text>'
+        )
+        px += w + 8.0
+    pills_bottom = py + 28.0
+    H = int(pills_bottom + 78)
+
+    tag_lines = [
+        f'<text x="22" y="{fmt(238 + i * 21)}" font-family="{SANS}" font-size="15.5" font-weight="400" fill="{p["text2"]}">{esc(line)}</text>'
+        for i, line in enumerate(tagline_lines)
+    ]
+
+    chip_x, chip_y, chip_s = 412.0, 16.0, 44.0
+    chip_pins = []
+    for k in range(3):
+        yy = chip_y + 11 + k * 11
+        chip_pins.append(f'<rect x="{fmt(chip_x - 6)}" y="{fmt(yy - 1.25)}" width="6" height="2.5" fill="{p["pin"]}"/>')
+        chip_pins.append(f'<rect x="{fmt(chip_x + chip_s)}" y="{fmt(yy - 1.25)}" width="6" height="2.5" fill="{p["pin"]}"/>')
+        xx = chip_x + 11 + k * 11
+        chip_pins.append(f'<rect x="{fmt(xx - 1.25)}" y="{fmt(chip_y - 6)}" width="2.5" height="6" fill="{p["pin"]}"/>')
+        chip_pins.append(f'<rect x="{fmt(xx - 1.25)}" y="{fmt(chip_y + chip_s)}" width="2.5" height="6" fill="{p["pin"]}"/>')
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(cfg.get('name', ''))} - {esc(role)} / {esc(focus)}">
+  <defs>
+    <clipPath id="frame"><rect width="{W}" height="{H}" rx="16"/></clipPath>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.3" cy="1.3" r="1.15" fill="{p["dots"]}" opacity="0.40"/>
+    </pattern>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="{p["green"]}" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="{p["green"]}" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .blink {{ animation: blink 2.2s ease-in-out infinite; }}
+      @keyframes blink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
+      @media (prefers-reduced-motion: reduce) {{ .blink {{ animation: none; }} }}
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="{W}" height="{H}" fill="{p["bg"]}"/>
+    <rect width="{W}" height="{H}" fill="url(#dots)"/>
+    <circle cx="436" cy="40" r="150" fill="url(#halo)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="15.25" fill="none" stroke="{p["line"]}" stroke-width="1.5"/>
+
+  <circle class="blink" cx="24" cy="28" r="3.6" fill="{p["green"]}"/>
+  <text x="36" y="32" font-family="{MONO}" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="{p["muted"]}">{esc(cfg.get("username", ""))}<tspan fill="{p["dim"]}"> / README</tspan></text>
+
+  <g>
+    {"".join(chip_pins)}
+    <rect x="{fmt(chip_x)}" y="{fmt(chip_y)}" width="{chip_s}" height="{chip_s}" rx="7" fill="{p["chip"]}" stroke="{p["chip_edge"]}" stroke-width="1.4"/>
+    <circle cx="{fmt(chip_x + 8)}" cy="{fmt(chip_y + 8)}" r="1.7" fill="{p["green"]}"/>
+    <text x="{fmt(chip_x + chip_s / 2)}" y="{fmt(chip_y + 30)}" text-anchor="middle" font-family="{SANS}" font-size="17" font-weight="800" letter-spacing="0.8" fill="{p["text"]}">AJ</text>
+  </g>
+
+  <text x="22" y="68" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="2" fill="{p["amber"]}">{esc(role)}</text>
+  <text x="22" y="89" font-family="{MONO}" font-size="11" font-weight="700" letter-spacing="1.35" fill="{p["amber"]}">{esc(focus)}</text>
+
+  <text x="20" y="154" font-family="{SANS}" font-size="50" font-weight="800" letter-spacing="0.4" fill="{p["text"]}">ALIREZA</text>
+  <text x="20" y="207" font-family="{SANS}" font-size="50" font-weight="800" letter-spacing="0.4" fill="{p["text"]}">JAHANBAKHSHI</text>
+
+  {"".join(tag_lines)}
+  {"".join(pills)}
+
+  <text x="22" y="{H - 24}" font-family="{MONO}" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="{p["dim"]}">EST. {esc(created_year)}  ·  ENGINEERING</text>
+  <text x="{W - 22}" y="{H - 24}" text-anchor="end" font-family="{MONO}" font-size="10" font-weight="500" letter-spacing="0.6" fill="{p["dim"]}">github.com/{esc(cfg.get("username", ""))}</text>
+</svg>
+'''
+
+
 # --------------------------------------------------------------------------- #
 # SVG: link pills
 # --------------------------------------------------------------------------- #
@@ -416,21 +638,24 @@ def render_pill(label: str, icon: str, p: dict) -> str:
 # --------------------------------------------------------------------------- #
 
 
-def render_telemetry(cfg: dict, snap: dict, p: dict) -> str:
-    W, H = 1000, 146
+def telemetry_cells(cfg: dict, snap: dict) -> list:
     profile = snap.get("profile", {})
     repos = snap.get("repos", [])
     own = [r for r in repos if r.get("name") != (profile.get("login") or "")]
     stars = sum(int(r.get("stargazers_count") or 0) for r in own)
     forks = sum(int(r.get("forks_count") or 0) for r in own)
-    created_year = coding_since(cfg, snap, profile)
-    cells = [
+    return [
         ("REPOSITORIES", f"{int(profile.get('public_repos') or len(own)):02d}"),
         ("STARS EARNED", str(stars)),
         ("FORKS", f"{forks:02d}"),
         ("FOLLOWERS", str(int(profile.get("followers") or 0))),
-        ("CODING SINCE", created_year),
+        ("CODING SINCE", coding_since(cfg, snap, profile)),
     ]
+
+
+def render_telemetry(cfg: dict, snap: dict, p: dict) -> str:
+    W, H = 1000, 146
+    cells = telemetry_cells(cfg, snap)
     items = []
     for idx, (label, value) in enumerate(cells):
         x = 24 + idx * 190
@@ -440,7 +665,7 @@ def render_telemetry(cfg: dict, snap: dict, p: dict) -> str:
             f'<text x="{x}" y="72" font-family="{MONO}" font-size="9.5" font-weight="600" letter-spacing="1.5" fill="{p["muted"]}">{label}</text>'
             f'<text x="{x}" y="111" font-family="{MONO}" font-size="29" font-weight="700" letter-spacing="0.5" fill="{p["text"]}">{esc(value)}</text>'
         )
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub telemetry: {esc(stars)} stars, {int(profile.get('followers') or 0)} followers, {int(profile.get('public_repos') or len(own))} repositories">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub telemetry: {esc(cells[1][1])} stars, {esc(cells[3][1])} followers, {esc(cells[0][1])} repositories">
   <defs>
     <style>
       .blink {{ animation: blink 2.2s ease-in-out infinite; }}
@@ -454,6 +679,148 @@ def render_telemetry(cfg: dict, snap: dict, p: dict) -> str:
   <text x="976" y="35" text-anchor="end" font-family="{MONO}" font-size="10" font-weight="500" letter-spacing="1.3" fill="{p["dim"]}">SNAPSHOT / GITHUB API</text>
   <line x1="24" y1="48" x2="{W - 24}" y2="48" stroke="{p["line"]}" stroke-width="1"/>
   {"".join(items)}
+</svg>
+'''
+
+
+def render_telemetry_mobile(cfg: dict, snap: dict, p: dict) -> str:
+    W, H = 430, 202
+    cells = telemetry_cells(cfg, snap)
+    items = []
+    top = cells[:3]
+    bottom = cells[3:5]
+    for i, (label, value) in enumerate(top):
+        x = (22, 156, 290)[i]
+        if i:
+            items.append(f'<line x1="{x - 14}" y1="56" x2="{x - 14}" y2="108" stroke="{p["line"]}" stroke-width="1"/>')
+        items.append(
+            f'<text x="{x}" y="68" font-family="{MONO}" font-size="10" font-weight="600" letter-spacing="1.1" fill="{p["muted"]}">{label}</text>'
+            f'<text x="{x}" y="100" font-family="{MONO}" font-size="26" font-weight="700" letter-spacing="0.4" fill="{p["text"]}">{esc(value)}</text>'
+        )
+    items.append(f'<line x1="22" y1="118" x2="408" y2="118" stroke="{p["line"]}" stroke-width="1"/>')
+    for i, (label, value) in enumerate(bottom):
+        x = (22, 222)[i]
+        if i:
+            items.append(f'<line x1="{x - 14}" y1="130" x2="{x - 14}" y2="184" stroke="{p["line"]}" stroke-width="1"/>')
+        items.append(
+            f'<text x="{x}" y="142" font-family="{MONO}" font-size="10" font-weight="600" letter-spacing="1.1" fill="{p["muted"]}">{label}</text>'
+            f'<text x="{x}" y="176" font-family="{MONO}" font-size="26" font-weight="700" letter-spacing="0.4" fill="{p["text"]}">{esc(value)}</text>'
+        )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub telemetry: {esc(cells[1][1])} stars, {esc(cells[3][1])} followers, {esc(cells[0][1])} repositories">
+  <defs>
+    <style>
+      .blink {{ animation: blink 2.2s ease-in-out infinite; }}
+      @keyframes blink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+      @media (prefers-reduced-motion: reduce) {{ .blink {{ animation: none; }} }}
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="15.25" fill="{p["panel"]}" stroke="{p["line"]}" stroke-width="1.5"/>
+  <circle class="blink" cx="24" cy="27" r="3.4" fill="{p["green"]}"/>
+  <text x="35" y="31" font-family="{MONO}" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="{p["muted"]}">BENCH TELEMETRY</text>
+  <text x="408" y="31" text-anchor="end" font-family="{MONO}" font-size="9.5" font-weight="500" letter-spacing="1" fill="{p["dim"]}">SNAPSHOT / GITHUB API</text>
+  <line x1="22" y1="42" x2="408" y2="42" stroke="{p["line"]}" stroke-width="1"/>
+  {"".join(items)}
+</svg>
+'''
+
+
+# --------------------------------------------------------------------------- #
+# SVG: mobile contribution circuit (compact PCB pad map for small screens)
+# --------------------------------------------------------------------------- #
+
+
+def circuit_palette(theme: str) -> dict:
+    if theme == "dark":
+        return {
+            "board": "#141517", "edge": "#2a2d32", "silk": "#e6e6e3", "muted": "#8f9297",
+            "hole": "#0a0b0d", "ring": "#b8963e", "pads": ["#1d1f23", "#6b5a28", "#9a7c30", "#c9a23c", "#f0cb66"],
+        }
+    return {
+        "board": "#f5f4ef", "edge": "#d6d3c9", "silk": "#1e2022", "muted": "#6b6e72",
+        "hole": "#d8d5cc", "ring": "#c59f3c", "pads": ["#e8e6df", "#a7c4b0", "#5f9c74", "#28764a", "#c99a2e"],
+    }
+
+
+def render_circuit_mobile(cfg: dict, snap: dict, theme: str) -> str:
+    W, H = 430, 330
+    c = circuit_palette(theme)
+    weeks = (snap.get("contributions") or {}).get("weeks") or []
+    stats = contribution_stats(weeks)
+    n = max(len(weeks), 1)
+    left, right = 20.0, 410.0
+    step = (right - left) / n
+    grid_top, row_h = 98.0, 20.5
+    username = cfg.get("username") or snap.get("profile", {}).get("login", "")
+
+    pads_lo, pads_hi = [], []
+    for w, week in enumerate(weeks):
+        for i, day in enumerate(week[:7]):
+            cx = left + (w + 0.5) * step
+            cy = grid_top + i * row_h
+            count = int(day.get("count") or 0)
+            level = max(0, min(4, int(day.get("level") or 0)))
+            if count > 0 and level < 1:
+                level = 1
+            if level == 0:
+                pads_lo.append(f'<circle cx="{fmt(cx)}" cy="{fmt(cy)}" r="1.25" fill="{c["hole"]}" stroke="{c["edge"]}" stroke-width="0.55"/>')
+            elif level <= 2:
+                s = 4.6 if level == 1 else 5.6
+                pads_lo.append(f'<rect x="{fmt(cx - s / 2)}" y="{fmt(cy - s / 2)}" width="{s}" height="{s}" rx="1" fill="{c["pads"][level]}"/>')
+            else:
+                r = 2.9 if level == 3 else 3.7
+                pads_hi.append(f'<circle cx="{fmt(cx)}" cy="{fmt(cy)}" r="{r}" fill="{c["pads"][level]}"/>')
+
+    labels = []
+    seen, last_x = set(), -999.0
+    for w, week in enumerate(weeks):
+        sunday = date.fromisoformat(week[0]["date"])
+        key = (sunday.year, sunday.month)
+        if key in seen:
+            continue
+        seen.add(key)
+        x = left + w * step + 1.2
+        if x - last_x < 25:
+            continue
+        labels.append(f'<text x="{fmt(x)}" y="82" font-family="{MONO}" font-size="9.5" font-weight="600" letter-spacing="0.4" fill="{c["muted"]}">{sunday.strftime("%b").upper()}</text>')
+        last_x = x
+
+    tiles = [
+        ("ACTIVE DAYS", str(stats["active_days"])),
+        ("CONTRIBUTIONS", str(stats["total"])),
+        ("LONGEST STREAK", f"{stats['longest_streak']}d"),
+    ]
+    stats_svg = []
+    for i, (label, value) in enumerate(tiles):
+        x = (20, 150, 280)[i]
+        if i:
+            stats_svg.append(f'<line x1="{x - 12}" y1="262" x2="{x - 12}" y2="310" stroke="{c["edge"]}" stroke-width="1"/>')
+        stats_svg.append(
+            f'<text x="{x}" y="276" font-family="{MONO}" font-size="9.2" font-weight="600" letter-spacing="1" fill="{c["muted"]}">{label}</text>'
+            f'<text x="{x}" y="304" font-family="{MONO}" font-size="23" font-weight="700" letter-spacing="0.4" fill="{c["silk"]}">{esc(value)}</text>'
+        )
+
+    hi_group = (
+        f'<g filter="url(#mglow)">{"".join(pads_hi)}</g>' if theme == "dark" else f'<g>{"".join(pads_hi)}</g>'
+    )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="PCB contribution graph for @{esc(username)}: {stats['total']} contributions across {stats['active_days']} active days">
+  <defs>
+    <filter id="mglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="15.25" fill="{c["board"]}" stroke="{c["edge"]}" stroke-width="1.5"/>
+
+  <text x="20" y="32" font-family="{MONO}" font-size="13" font-weight="700" letter-spacing="0.3" fill="{c["silk"]}">@{esc(username)}</text>
+  <text x="410" y="32" text-anchor="end" font-family="{MONO}" font-size="10.5" font-weight="500" letter-spacing="0.6" fill="{c["muted"]}">{stats['total']} contributions</text>
+  <text x="20" y="52" font-family="{MONO}" font-size="8.4" font-weight="600" letter-spacing="1.1" fill="{c["muted"]}">PUBLIC CONTRIBUTIONS · LAST 12 MONTHS</text>
+
+  {"".join(labels)}
+  {"".join(pads_lo)}
+  {hi_group}
+
+  <line x1="20" y1="248" x2="410" y2="248" stroke="{c["edge"]}" stroke-width="1"/>
+  {"".join(stats_svg)}
 </svg>
 '''
 
@@ -611,7 +978,7 @@ def render_card(entry: dict, index: int, p: dict) -> str:
     W, H = 430, 172
     accent = p.get(entry.get("accent", "green"), p["green"])
     title = entry["title"]
-    lines = wrap_blurb(entry["desc"], 56)
+    lines = wrap_blurb(entry["desc"], 54)
     tag = entry["tag"]
 
     meta = []
@@ -639,7 +1006,7 @@ def render_card(entry: dict, index: int, p: dict) -> str:
     desc = []
     for i, line in enumerate(lines[:2]):
         desc.append(
-            f'<text x="22" y="{108 + i * 19}" font-family="{SANS}" font-size="13.2" font-weight="400" fill="{p["muted"]}">{esc(line)}</text>'
+            f'<text x="22" y="{108 + i * 19}" font-family="{SANS}" font-size="14" font-weight="400" fill="{p["muted"]}">{esc(line)}</text>'
         )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(title)} - {esc(entry["category"])}, {esc(entry["stack"])}">
@@ -650,16 +1017,16 @@ def render_card(entry: dict, index: int, p: dict) -> str:
 
   <text x="22" y="43" font-family="{MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{p["dim"]}">{index:02d}</text>
   <circle cx="58" cy="39.5" r="3" fill="{accent}"/>
-  <text x="68" y="43" font-family="{MONO}" font-size="10.2" font-weight="700" letter-spacing="1.3" fill="{accent}">{esc(tag)}</text>
+  <text x="68" y="43" font-family="{MONO}" font-size="10.8" font-weight="700" letter-spacing="1.2" fill="{accent}">{esc(tag)}</text>
   {"".join(meta)}
 
-  <text x="22" y="85" font-family="{MONO}" font-size="18" font-weight="700" letter-spacing="-0.2" fill="{p["text"]}">{esc(title)}</text>
+  <text x="22" y="85" font-family="{MONO}" font-size="18.6" font-weight="700" letter-spacing="-0.2" fill="{p["text"]}">{esc(title)}</text>
 
   {"".join(desc)}
 
   <line x1="22" y1="140" x2="408" y2="140" stroke="{p["line"]}" stroke-width="1"/>
-  <text x="22" y="159" font-family="{MONO}" font-size="9.2" font-weight="600" letter-spacing="1.2" fill="{p["dim"]}">{esc(entry["footer_left"])}</text>
-  <text x="408" y="159" text-anchor="end" font-family="{MONO}" font-size="9.2" font-weight="700" letter-spacing="1.2" fill="{accent}">{action}</text>
+  <text x="22" y="159" font-family="{MONO}" font-size="9.8" font-weight="600" letter-spacing="1.2" fill="{p["dim"]}">{esc(entry["footer_left"])}</text>
+  <text x="408" y="159" text-anchor="end" font-family="{MONO}" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="{accent}">{action}</text>
 </svg>
 '''
 
@@ -689,7 +1056,7 @@ def render_work_section(entries: list, base: str) -> str:
                 f'  <a href="{esc_html(entry["url"])}"><picture>'
                 f'<source media="(prefers-color-scheme: dark)" srcset="{base}/assets/work/{slug}-dark.svg">'
                 f'<source media="(prefers-color-scheme: light)" srcset="{base}/assets/work/{slug}-light.svg">'
-                f'<img src="{base}/assets/work/{slug}-dark.svg" width="49%" alt="{esc_html(alt)}"></picture></a>'
+                f'<img src="{base}/assets/work/{slug}-dark.svg" width="392" alt="{esc_html(alt)}"></picture></a>'
             )
         blocks.append('<p align="center">\n' + "\n".join(anchors) + '\n</p>')
     blocks.append(WORK_END)
@@ -715,7 +1082,10 @@ def build(cfg: dict, snap: dict, dry_run: bool = False) -> list:
     for theme in ("dark", "light"):
         p = palette(theme)
         outputs[Path(f"assets/hero-{theme}.svg")] = render_hero(cfg, snap, p)
+        outputs[Path(f"assets/hero-mobile-{theme}.svg")] = render_hero_mobile(cfg, snap, p)
         outputs[Path(f"assets/telemetry-{theme}.svg")] = render_telemetry(cfg, snap, p)
+        outputs[Path(f"assets/telemetry-mobile-{theme}.svg")] = render_telemetry_mobile(cfg, snap, p)
+        outputs[Path(f"assets/circuit-mobile-{theme}.svg")] = render_circuit_mobile(cfg, snap, theme)
         for slug, label, icon in (("website", "WEBSITE", "globe"), ("linkedin", "LINKEDIN", "linkedin"), ("github", "GITHUB", "github")):
             outputs[Path(f"assets/links/{slug}-{theme}.svg")] = render_pill(label, icon, p)
 

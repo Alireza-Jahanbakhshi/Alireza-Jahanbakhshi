@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="386" viewBox="0 0 480 386" role="img" aria-label="Alireza Jahanbakhshi - ENGINEER / FIRMWARE · SOFTWARE · AI · NETWORKS">
+  <defs>
+    <clipPath id="frame"><rect width="480" height="386" rx="16"/></clipPath>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.3" cy="1.3" r="1.15" fill="#cdc3ac" opacity="0.40"/>
+    </pattern>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#07855a" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#07855a" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .blink { animation: blink 2.2s ease-in-out infinite; }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="480" height="386" fill="#f4f0e5"/>
+    <rect width="480" height="386" fill="url(#dots)"/>
+    <circle cx="436" cy="40" r="150" fill="url(#halo)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="478.5" height="384.5" rx="15.25" fill="none" stroke="#d8cfba" stroke-width="1.5"/>
+
+  <circle class="blink" cx="24" cy="28" r="3.6" fill="#07855a"/>
+  <text x="36" y="32" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#5e746b">Alireza-Jahanbakhshi<tspan fill="#6f8279"> / README</tspan></text>
+
+  <g>
+    <rect x="406" y="25.75" width="6" height="2.5" fill="#c3b9a2"/><rect x="456" y="25.75" width="6" height="2.5" fill="#c3b9a2"/><rect x="421.75" y="10" width="2.5" height="6" fill="#c3b9a2"/><rect x="421.75" y="60" width="2.5" height="6" fill="#c3b9a2"/><rect x="406" y="36.75" width="6" height="2.5" fill="#c3b9a2"/><rect x="456" y="36.75" width="6" height="2.5" fill="#c3b9a2"/><rect x="432.75" y="10" width="2.5" height="6" fill="#c3b9a2"/><rect x="432.75" y="60" width="2.5" height="6" fill="#c3b9a2"/><rect x="406" y="47.75" width="6" height="2.5" fill="#c3b9a2"/><rect x="456" y="47.75" width="6" height="2.5" fill="#c3b9a2"/><rect x="443.75" y="10" width="2.5" height="6" fill="#c3b9a2"/><rect x="443.75" y="60" width="2.5" height="6" fill="#c3b9a2"/>
+    <rect x="412" y="16" width="44.0" height="44.0" rx="7" fill="#fffdf7" stroke="#a59b84" stroke-width="1.4"/>
+    <circle cx="420" cy="24" r="1.7" fill="#07855a"/>
+    <text x="434" y="46" text-anchor="middle" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="0.8" fill="#16241f">AJ</text>
+  </g>
+
+  <text x="22" y="68" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11.5" font-weight="700" letter-spacing="2" fill="#a65a08">ENGINEER</text>
+  <text x="22" y="89" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1.35" fill="#a65a08">FIRMWARE · SOFTWARE · AI · NETWORKS</text>
+
+  <text x="20" y="154" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="50" font-weight="800" letter-spacing="0.4" fill="#16241f">ALIREZA</text>
+  <text x="20" y="207" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="50" font-weight="800" letter-spacing="0.4" fill="#16241f">JAHANBAKHSHI</text>
+
+  <text x="22" y="238" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="15.5" font-weight="400" fill="#3a4f48">Engineering reliable systems from</text><text x="22" y="259" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="15.5" font-weight="400" fill="#3a4f48">hardware to application.</text>
+  <rect x="22" y="280" width="88.4" height="28" rx="14" fill="#f1ecdf" stroke="#d8cfba" stroke-width="1"/><text x="66.2" y="298.3" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11" font-weight="600" letter-spacing="1.0" fill="#5e746b">FIRMWARE</text><rect x="118.4" y="280" width="88.4" height="28" rx="14" fill="#f1ecdf" stroke="#d8cfba" stroke-width="1"/><text x="162.6" y="298.3" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11" font-weight="600" letter-spacing="1.0" fill="#5e746b">SOFTWARE</text><rect x="214.8" y="280" width="43.1" height="28" rx="14" fill="#f1ecdf" stroke="#d8cfba" stroke-width="1"/><text x="236.35" y="298.3" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11" font-weight="600" letter-spacing="1.0" fill="#5e746b">AI</text><rect x="265.9" y="280" width="88.4" height="28" rx="14" fill="#f1ecdf" stroke="#d8cfba" stroke-width="1"/><text x="310.1" y="298.3" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11" font-weight="600" letter-spacing="1.0" fill="#5e746b">NETWORKS</text><rect x="362.3" y="280" width="88.4" height="28" rx="14" fill="#f1ecdf" stroke="#d8cfba" stroke-width="1"/><text x="406.5" y="298.3" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11" font-weight="600" letter-spacing="1.0" fill="#5e746b">HARDWARE</text>
+
+  <text x="22" y="362" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#6f8279">EST. 2012  ·  ENGINEERING</text>
+  <text x="458" y="362" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" font-weight="500" letter-spacing="0.6" fill="#6f8279">github.com/Alireza-Jahanbakhshi</text>
+</svg>
