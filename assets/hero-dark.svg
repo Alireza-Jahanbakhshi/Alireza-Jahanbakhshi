@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Alireza Jahanbakhshi - EMBEDDED ENGINEER  /  FIRMWARE &amp; HARDWARE">
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="420" rx="18"/></clipPath>
+    <clipPath id="dieclip"><rect x="924" y="148" width="96" height="96" rx="5"/></clipPath>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.25" fill="#2a4038" opacity="0.42"/>
+    </pattern>
+    <pattern id="diegrid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M 8 0 H 0 V 8" fill="none" stroke="#163027" stroke-width="0.8"/>
+    </pattern>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#57f2b4" stop-opacity="0.20"/>
+      <stop offset="0.55" stop-color="#57f2b4" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#57f2b4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .flow { stroke-dasharray: 12 104; stroke-linecap: round; animation: sig 3.2s linear infinite; }
+      .flow.b { animation-duration: 4.4s; animation-delay: -1.6s; }
+      .blink { animation: blink 2.2s ease-in-out infinite; }
+      .tx { animation: blink 1.15s steps(2, end) infinite; }
+      @keyframes sig { from { stroke-dashoffset: 116; } to { stroke-dashoffset: 0; } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      @media (prefers-reduced-motion: reduce) { .flow, .blink, .tx { animation: none; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="420" fill="#070d0b"/>
+    <rect width="1200" height="420" fill="url(#dots)"/>
+    <circle cx="972" cy="196" r="260" fill="url(#halo)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="418.5" rx="17.5" fill="none" stroke="#1d3129" stroke-width="1.5"/>
+
+  <g stroke="#2a463b" stroke-width="1.4" fill="none" opacity="0.75">
+    <path d="M 30 52 V 32 H 50"/>
+    <path d="M 1170 52 V 32 H 1150"/>
+    <path d="M 30 368 V 388 H 50"/>
+    <path d="M 1170 368 V 388 H 1150"/>
+  </g>
+
+  <circle class="blink" cx="68" cy="66" r="4" fill="#57f2b4"/>
+  <text x="82" y="70" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11.5" font-weight="500" letter-spacing="2" fill="#8ba69d">Alireza-Jahanbakhshi<tspan fill="#607c73"> / README</tspan></text>
+  <text x="1136" y="70" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11.5" font-weight="500" letter-spacing="1.2" fill="#607c73">github.com/Alireza-Jahanbakhshi</text>
+
+  <text x="64" y="122" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="12.5" font-weight="700" letter-spacing="2.6" fill="#ffb454">EMBEDDED ENGINEER  /  FIRMWARE &amp; HARDWARE</text>
+  <text x="62" y="206" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="82" font-weight="800" letter-spacing="0.5" fill="#eef7f3">ALIREZA</text>
+  <text x="62" y="288" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="82" font-weight="800" letter-spacing="0.5" fill="#eef7f3">JAHANBAKHSHI</text>
+  <text x="65" y="328" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="19.5" font-weight="400" fill="#b8cec6">Firmware, hardware, and the tools in between.</text>
+  <rect x="64" y="352" width="87.2" height="28" rx="14" fill="#101c18" stroke="#1d3129" stroke-width="1"/><text x="107.6" y="370" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="600" letter-spacing="1.05" fill="#8ba69d">FIRMWARE</text><rect x="159.2" y="352" width="87.2" height="28" rx="14" fill="#101c18" stroke="#1d3129" stroke-width="1"/><text x="202.8" y="370" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="600" letter-spacing="1.05" fill="#8ba69d">HARDWARE</text><rect x="254.4" y="352" width="87.2" height="28" rx="14" fill="#101c18" stroke="#1d3129" stroke-width="1"/><text x="298" y="370" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="600" letter-spacing="1.05" fill="#8ba69d">SOFTWARE</text><rect x="349.6" y="352" width="109.4" height="28" rx="14" fill="#101c18" stroke="#1d3129" stroke-width="1"/><text x="404.3" y="370" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="600" letter-spacing="1.05" fill="#8ba69d">OPEN SOURCE</text>
+  <text x="1136" y="370" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="500" letter-spacing="1.4" fill="#607c73">EST. 2022  ·  OPEN SOURCE</text>
+
+  <g>
+    <rect x="923.5" y="108" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="923.5" y="262" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="936.5" y="108" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="936.5" y="262" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="949.5" y="108" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="949.5" y="262" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="962.5" y="108" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="962.5" y="262" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="975.5" y="108" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="975.5" y="262" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="988.5" y="108" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="988.5" y="262" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="1001.5" y="108" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="1001.5" y="262" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="1014.5" y="108" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="1014.5" y="262" width="6" height="22" rx="1.6" fill="#2f4c41"/><rect x="884" y="147.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="1038" y="147.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="884" y="160.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="1038" y="160.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="884" y="173.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="1038" y="173.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="884" y="186.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="1038" y="186.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="884" y="199.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="1038" y="199.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="884" y="212.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="1038" y="212.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="884" y="225.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="1038" y="225.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="884" y="238.5" width="22" height="6" rx="1.6" fill="#2f4c41"/><rect x="1038" y="238.5" width="22" height="6" rx="1.6" fill="#2f4c41"/>
+    <path d="M 884 163.5 H 838" fill="none" stroke="#2a463b" stroke-width="2" stroke-linecap="round"/><circle cx="838" cy="163.5" r="4.2" fill="#070d0b" stroke="#e98a55" stroke-width="2"/><circle cx="838" cy="163.5" r="1.3" fill="#e98a55"/><text x="826" y="167.3" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="600" letter-spacing="1.25" fill="#8ba69d">FIRMWARE</text><path d="M 884 189.5 H 838" fill="none" stroke="#2a463b" stroke-width="2" stroke-linecap="round"/><circle cx="838" cy="189.5" r="4.2" fill="#070d0b" stroke="#e98a55" stroke-width="2"/><circle cx="838" cy="189.5" r="1.3" fill="#e98a55"/><text x="826" y="193.3" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="600" letter-spacing="1.25" fill="#8ba69d">HARDWARE</text><path d="M 884 215.5 H 838" fill="none" stroke="#2a463b" stroke-width="2" stroke-linecap="round"/><circle cx="838" cy="215.5" r="4.2" fill="#070d0b" stroke="#e98a55" stroke-width="2"/><circle cx="838" cy="215.5" r="1.3" fill="#e98a55"/><text x="826" y="219.3" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="600" letter-spacing="1.25" fill="#8ba69d">SOFTWARE</text><path d="M 1060 150.5 H 1084" fill="none" stroke="#2a463b" stroke-width="2" stroke-linecap="round"/><circle cx="1084" cy="150.5" r="4.2" fill="#070d0b" stroke="#e98a55" stroke-width="2"/><circle cx="1084" cy="150.5" r="1.3" fill="#e98a55"/><text x="1096" y="154.3" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="600" letter-spacing="1.25" fill="#8ba69d">TOOLS</text><path d="M 1060 176.5 H 1084" fill="none" stroke="#2a463b" stroke-width="2" stroke-linecap="round"/><circle cx="1084" cy="176.5" r="4.2" fill="#070d0b" stroke="#e98a55" stroke-width="2"/><circle cx="1084" cy="176.5" r="1.3" fill="#e98a55"/><text x="1096" y="180.3" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="600" letter-spacing="1.25" fill="#8ba69d">DESIGN</text><path d="M 1060 202.5 H 1084" fill="none" stroke="#2a463b" stroke-width="2" stroke-linecap="round"/><circle cx="1084" cy="202.5" r="4.2" fill="#070d0b" stroke="#e98a55" stroke-width="2"/><circle cx="1084" cy="202.5" r="1.3" fill="#e98a55"/><text x="1096" y="206.3" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="600" letter-spacing="1.25" fill="#8ba69d">OPEN SOURCE</text>
+    <rect x="906" y="130" width="132" height="132" rx="12" fill="#0d1916" stroke="#3a5c4f" stroke-width="1.6"/>
+    <text x="905" y="121" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9" font-weight="600" letter-spacing="1.2" fill="#607c73">U1</text>
+    <rect x="924" y="148" width="96" height="96" rx="5" fill="#08120f" stroke="#2a463b" stroke-width="1"/>
+    <g clip-path="url(#dieclip)">
+      <rect x="924" y="148" width="96" height="96" fill="url(#diegrid)" opacity="0.55"/>
+    </g>
+    <circle cx="934" cy="158" r="2" fill="#57f2b4"/>
+    <path d="M 951 160 h 6 v -7 h 6 v 7 h 6 v -7 h 6 v 7 h 6 v -7 h 6 v 7 h 6 v -7" fill="none" stroke="#57f2b4" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" opacity="0.95"/>
+    <text x="972" y="211" text-anchor="middle" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="38" font-weight="800" letter-spacing="1.5" fill="#eef7f3">AJ</text>
+    <text x="972" y="232" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="600" letter-spacing="1.3" fill="#8ba69d">REV 2.6</text>
+    <path class="flow" d="M 884 163.5 H 838" pathLength="100" fill="none" stroke="#57f2b4" stroke-width="2.2" filter="url(#glow)"/><path class="flow b" d="M 1060 202.5 H 1084" pathLength="100" fill="none" stroke="#ffb454" stroke-width="2.2" filter="url(#glow)"/>
+    <circle class="blink" cx="938" cy="302" r="3" fill="#57f2b4"/>
+    <text x="938" y="320" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="600" letter-spacing="1.2" fill="#607c73">3V3</text>
+    <circle class="tx" cx="972" cy="302" r="3" fill="#ffb454"/>
+    <text x="972" y="320" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="600" letter-spacing="1.2" fill="#607c73">TX</text>
+    <circle class="blink" cx="1006" cy="302" r="3" fill="#57f2b4"/>
+    <text x="1006" y="320" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="600" letter-spacing="1.2" fill="#607c73">RX</text>
+  </g>
+</svg>

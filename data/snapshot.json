@@ -1,0 +1,151 @@
+{
+ "profile": {
+  "login": "Alireza-Jahanbakhshi",
+  "name": "Alireza Jahanbakhshi",
+  "bio": "Embedded Engineer | Firmware & Hardware",
+  "company": "PIT",
+  "location": "Iran",
+  "blog": "",
+  "html_url": "https://github.com/Alireza-Jahanbakhshi",
+  "public_repos": 8,
+  "public_gists": 0,
+  "followers": 75,
+  "following": 1,
+  "created_at": "2022-06-12T07:52:39Z"
+ },
+ "repos": [
+  {
+   "name": "pcb-template-project",
+   "full_name": "Alireza-Jahanbakhshi/pcb-template-project",
+   "html_url": "https://github.com/Alireza-Jahanbakhshi/pcb-template-project",
+   "description": "A professional PCB design template for modern electronics projects. Includes schematics, layout, BOM, and manufacturing files.",
+   "homepage": "",
+   "language": null,
+   "stargazers_count": 1,
+   "forks_count": 0,
+   "fork": false,
+   "pushed_at": "2024-04-12T23:12:58Z",
+   "topics": []
+  },
+  {
+   "name": "ai-skills",
+   "full_name": "Alireza-Jahanbakhshi/ai-skills",
+   "html_url": "https://github.com/Alireza-Jahanbakhshi/ai-skills",
+   "description": "The-Journey-of-AI: A comprehensive collection of interactive guides and code examples to master artificial intelligence concepts and techniques.",
+   "homepage": "",
+   "language": "Jupyter Notebook",
+   "stargazers_count": 1,
+   "forks_count": 0,
+   "fork": false,
+   "pushed_at": "2024-04-12T23:22:16Z",
+   "topics": []
+  },
+  {
+   "name": "embedded",
+   "full_name": "Alireza-Jahanbakhshi/embedded",
+   "html_url": "https://github.com/Alireza-Jahanbakhshi/embedded",
+   "description": "Embedded firmware development repository with peripheral drivers and code examples for various microcontrollers. Open-source and continuously expanding.",
+   "homepage": null,
+   "language": "Makefile",
+   "stargazers_count": 4,
+   "forks_count": 0,
+   "fork": false,
+   "pushed_at": "2025-04-06T08:46:25Z",
+   "topics": []
+  },
+  {
+   "name": "avr-utils",
+   "full_name": "Alireza-Jahanbakhshi/avr-utils",
+   "html_url": "https://github.com/Alireza-Jahanbakhshi/avr-utils",
+   "description": "AVR development toolkit for VS Code: fast builds, uploads, serial monitoring, and AVR-aware IntelliSense.",
+   "homepage": "https://marketplace.visualstudio.com/items?itemName=agani-ds.avr-utils",
+   "language": "JavaScript",
+   "stargazers_count": 1,
+   "forks_count": 0,
+   "fork": true,
+   "pushed_at": "2026-12-19T16:35:45Z",
+   "topics": [
+    "avr",
+    "avr-programming",
+    "microcontroller",
+    "vscode",
+    "vscode-extension"
+   ]
+  },
+  {
+   "name": "persian-latex-guide-and-examples",
+   "full_name": "Alireza-Jahanbakhshi/persian-latex-guide-and-examples",
+   "html_url": "https://github.com/Alireza-Jahanbakhshi/persian-latex-guide-and-examples",
+   "description": "A comprehensive guide and examples for using LaTeX with Persian font support. Learn how to start using LaTeX, create beautiful documents, and typeset Persian text effortlessly. Ideal for beginners and those seeking to enhance their typesetting skills in Persian.",
+   "homepage": null,
+   "language": "TeX",
+   "stargazers_count": 22,
+   "forks_count": 5,
+   "fork": false,
+   "pushed_at": "2025-03-12T12:38:52Z",
+   "topics": []
+  },
+  {
+   "name": "latex-resume-template",
+   "full_name": "Alireza-Jahanbakhshi/latex-resume-template",
+   "html_url": "https://github.com/Alireza-Jahanbakhshi/latex-resume-template",
+   "description": "This LaTeX template is specifically crafted for novice users who wish to effortlessly create their own resumes.",
+   "homepage": "",
+   "language": "TeX",
+   "stargazers_count": 15,
+   "forks_count": 4,
+   "fork": false,
+   "pushed_at": "2023-12-05T22:18:34Z",
+   "topics": []
+  },
+  {
+   "name": "aurora-sounds",
+   "full_name": "Alireza-Jahanbakhshi/aurora-sounds",
+   "html_url": "https://github.com/Alireza-Jahanbakhshi/aurora-sounds",
+   "description": "A modern liquid-glass local music player for Windows with tag editing, synced lyrics, and a drag-and-drop library.",
+   "homepage": "https://github.com/Alireza-Jahanbakhshi/aurora-sounds/releases",
+   "language": "Dart",
+   "stargazers_count": 1,
+   "forks_count": 0,
+   "fork": false,
+   "pushed_at": "2026-12-21T16:02:47Z",
+   "topics": [
+    "audio-player",
+    "aurora-sounds",
+    "dart",
+    "desktop-app",
+    "flutter",
+    "inno-setup",
+    "liquid-glass",
+    "lrc",
+    "lyrics",
+    "music-player",
+    "taglib",
+    "windows"
+   ]
+  },
+  {
+   "name": "COMedy",
+   "full_name": "Alireza-Jahanbakhshi/COMedy",
+   "html_url": "https://github.com/Alireza-Jahanbakhshi/COMedy",
+   "description": "Serial port studio with an embedded PowerShell console, live plot and AI protocol analysis",
+   "homepage": null,
+   "language": "Rust",
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "fork": false,
+   "pushed_at": "2026-12-16T21:30:38Z",
+   "topics": [
+    "egui",
+    "embedded",
+    "inno-setup",
+    "rust",
+    "serial",
+    "serialport",
+    "terminal",
+    "uart",
+    "windows"
+   ]
+  }
+ ]
+}

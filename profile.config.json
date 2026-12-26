@@ -1,0 +1,32 @@
+{
+  "username": "Alireza-Jahanbakhshi",
+  "name": "Alireza Jahanbakhshi",
+  "role": "Embedded Engineer",
+  "focus": "Firmware & Hardware",
+  "tagline": "Firmware, hardware, and the tools in between.",
+  "website": "https://ilda-co.com/",
+  "linkedin": "https://www.linkedin.com/in/alireza-jahanbakhshi/",
+  "hero_skills": ["FIRMWARE", "HARDWARE", "SOFTWARE", "OPEN SOURCE"],
+  "chip": {
+    "left": ["FIRMWARE", "HARDWARE", "SOFTWARE"],
+    "right": ["TOOLS", "DESIGN", "OPEN SOURCE"]
+  },
+  "pinned": [
+    {"repo": "COMedy", "category": "Software", "stack": "Rust · egui", "tag": "SOFTWARE · RUST", "accent": "copper"},
+    {"repo": "embedded", "category": "Firmware", "stack": "C · AVR", "tag": "FIRMWARE · C", "accent": "green"},
+    {"repo": "aurora-sounds", "category": "Software", "stack": "Dart · Flutter", "tag": "SOFTWARE · DART", "accent": "blue"},
+    {"repo": "ai-skills", "category": "AI & Data", "stack": "Python · Jupyter", "tag": "AI · PYTHON", "accent": "violet"},
+    {"repo": "persian-latex-guide-and-examples", "category": "Docs", "stack": "LaTeX · XePersian", "tag": "DOCS · LATEX", "accent": "amber"},
+    {"repo": "pcb-template-project", "category": "Hardware", "stack": "Altium · PCB", "tag": "HARDWARE · ALTIUM", "accent": "gold"},
+    {"repo": "latex-resume-template", "category": "Template", "stack": "LaTeX", "tag": "TEMPLATE · LATEX", "accent": "amber"},
+    {
+      "title": "Ilda Tavan",
+      "category": "Website",
+      "stack": "Live",
+      "tag": "WEBSITE · LIVE",
+      "url": "https://ilda-co.com/",
+      "desc": "Official website for Ilda Tavan — smart control and protection systems for water pumps.",
+      "accent": "blue"
+    }
+  ]
+}

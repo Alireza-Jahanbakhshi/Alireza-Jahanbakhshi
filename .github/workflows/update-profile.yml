@@ -1,0 +1,63 @@
+name: Refresh profile assets
+
+on:
+  schedule:
+    # Rebuild every 3 hours: new or edited repos, stars, followers and the PCB
+    # contribution circuit stay current without manual work.
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "profile.config.json"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Draw contribution circuit (PCB)
+        uses: MatinBodaghi/github-profile-circuit@v1
+        with:
+          username: ${{ github.repository_owner }}
+          chip_label: ALIREZA
+          dark_theme: matte-black
+          light_theme: silk-cream
+          out_dark: assets/circuit-dark.svg
+          out_light: assets/circuit-light.svg
+          # Optional: add a PROFILE_TOKEN secret (classic PAT with "read:user")
+          # to include private contributions in the graph.
+          github_token: ${{ secrets.PROFILE_TOKEN || github.token }}
+
+      - name: Render profile SVGs and work index
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/generate.py
+
+      - name: Commit changes
+        run: |
+          git add assets data README.md
+          if git diff --cached --quiet; then
+            echo "Profile is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(profile): refresh generated profile"
+          git push

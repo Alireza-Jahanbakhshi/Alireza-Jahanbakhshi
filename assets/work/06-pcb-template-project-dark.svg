@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="172" viewBox="0 0 430 172" role="img" aria-label="pcb-template-project - Hardware, Altium · PCB">
+  <rect x="0.75" y="0.75" width="428.5" height="170.5" rx="15.25" fill="#0c1613" stroke="#1d3129" stroke-width="1.5"/>
+
+  <path d="M 22 22 V 15 H 29" fill="none" stroke="#e8c56c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 408 22 V 15 H 401" fill="none" stroke="#2a463b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="22" y="43" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#607c73">06</text>
+  <circle cx="58" cy="39.5" r="3" fill="#e8c56c"/>
+  <text x="68" y="43" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.2" font-weight="700" letter-spacing="1.3" fill="#e8c56c">HARDWARE · ALTIUM</text>
+  <g transform="translate(339.3,33)" fill="#8ba69d"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></g><text x="361.9" y="43" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#8ba69d">1</text><g transform="translate(383.4,33)" fill="#8ba69d"><path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 00-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></g><text x="406" y="43" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#8ba69d">0</text>
+
+  <text x="22" y="85" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#eef7f3">pcb-template-project</text>
+
+  <text x="22" y="108" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="13.2" font-weight="400" fill="#8ba69d">A professional PCB design template for modern</text><text x="22" y="127" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="13.2" font-weight="400" fill="#8ba69d">electronics projects. Includes schematics, layout, BOM…</text>
+
+  <line x1="22" y1="140" x2="408" y2="140" stroke="#1d3129" stroke-width="1"/>
+  <text x="22" y="159" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.2" font-weight="600" letter-spacing="1.2" fill="#607c73">UPDATED 2024.04</text>
+  <text x="408" y="159" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.2" font-weight="700" letter-spacing="1.2" fill="#e8c56c">OPEN →</text>
+</svg>
