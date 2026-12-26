@@ -41,9 +41,9 @@ jobs:
           light_theme: silk-cream
           out_dark: assets/circuit-dark.svg
           out_light: assets/circuit-light.svg
-          # Optional: add a PROFILE_TOKEN secret (classic PAT with "read:user")
-          # to include private contributions in the graph.
-          github_token: ${{ secrets.PROFILE_TOKEN || github.token }}
+          # Public data only: never pass a PAT or secret here, so private
+          # repositories and private contributions are never counted or drawn.
+          github_token: ${{ github.token }}
 
       - name: Render profile SVGs and work index
         env:

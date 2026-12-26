@@ -178,9 +178,11 @@ def fetch_repos(username: str, token: str) -> list:
     raw = json.loads(http_get(url, token))
     keys = (
         "name", "full_name", "html_url", "description", "homepage", "language",
-        "stargazers_count", "forks_count", "fork", "pushed_at", "topics",
+        "stargazers_count", "forks_count", "fork", "private", "pushed_at", "topics",
     )
-    return [{k: repo.get(k) for k in keys} for repo in raw]
+    repos = [{k: repo.get(k) for k in keys} for repo in raw]
+    # Hard guard: private repositories are never stored, drawn or shown.
+    return [repo for repo in repos if not repo.get("private")]
 
 
 def collect(username: str, offline: bool) -> dict:
@@ -192,7 +194,7 @@ def collect(username: str, offline: bool) -> dict:
             raise SystemExit("No data/snapshot.json found; run once without --offline first.")
         return snapshot
 
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("PROFILE_TOKEN") or ""
+    token = os.environ.get("GITHUB_TOKEN") or ""
     try:
         return {
             "profile": fetch_profile(username, token),

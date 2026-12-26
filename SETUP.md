@@ -49,17 +49,13 @@ What that means in practice:
 3. Open the **Actions** tab, enable workflows if asked, and run
    **Refresh profile assets → Run workflow** once to confirm.
 
-### Optional: include private contributions
+### Public data only (no private repositories)
 
-By default the PCB shows public contributions only.
+The README, cards, telemetry, snapshot and PCB circuit use **public data only**:
 
-1. Create a **classic** personal access token with the `read:user` scope
-   ([Settings → Developer settings → Tokens (classic)](https://github.com/settings/tokens)).
-2. In the repository: **Settings → Secrets and variables → Actions → New repository secret**.
-   Name it `PROFILE_TOKEN` and paste the token.
-3. Run the workflow again. The PCB caption changes to `PUBLIC + PRIVATE` and
-   private contribution counts are included (only per-day totals are stored in
-   `data/snapshot.json`; no private repository names or code).
+- `scripts/generate.py` calls the public GitHub endpoints, which return public repositories only, and also filters out any repo flagged `private`.
+- The workflow passes only the default `github.token` to the circuit action — no PAT or `PROFILE_TOKEN` secret — so private contributions are never counted or drawn.
+- Do not add a personal access token to this repository's secrets if you want to keep private activity out of the graphics.
 
 ### Optional: show only the README on your profile page
 
@@ -73,7 +69,8 @@ With that enabled, your README, bio and profile picture stay public while GitHub
 **Popular/Pinned repositories**, the contribution graph, activity overview, achievements,
 followers and the other profile tabs. The profile page then shows just your README.
 (Note: it is an account-wide privacy setting; visitors will no longer see your
-native contribution graph or pinned repo list.)
+native contribution graph or pinned repo list. It never exposes private
+repositories — private repos stay hidden either way.)
 
 ## 3. Pick your pinned repositories
 
