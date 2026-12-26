@@ -664,13 +664,17 @@ def render_card(entry: dict, index: int, p: dict) -> str:
 '''
 
 
-def raw_base(cfg: dict) -> str:
-    """Public base URL for README assets (raw.githubusercontent.com avoids GitHub's /raw redirect)."""
-    base = cfg.get("raw_base")
-    if not base:
-        user = cfg.get("username", "")
-        base = f"https://raw.githubusercontent.com/{user}/{user}/main"
-    return base.rstrip("/")
+def asset_base(cfg: dict) -> str:
+    """Public base URL for README assets.
+
+    GitHub Pages (github.io) is used instead of raw.githubusercontent.com, which
+    intermittently answers 503 "Backend.max_conn reached" under image bursts.
+    """
+    base = cfg.get("asset_base") or cfg.get("raw_base")
+    if base:
+        return base.rstrip("/")
+    user = cfg.get("username", "")
+    return f"https://{user.lower()}.github.io/{user}"
 
 
 def render_work_section(entries: list, base: str) -> str:
@@ -748,7 +752,7 @@ def build(cfg: dict, snap: dict, dry_run: bool = False) -> list:
 
     # README "Selected work" section is generated; everything else is hand-edited.
     if README_PATH.exists():
-        section = render_work_section(entries, raw_base(cfg))
+        section = render_work_section(entries, asset_base(cfg))
         new_readme = update_readme_section(README_PATH.read_text(encoding="utf-8"), section)
         apply("README.md", new_readme)
 

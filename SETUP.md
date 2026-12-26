@@ -131,11 +131,15 @@ Note: `assets/circuit-*.svg` come from the GitHub Action step, so the local
 script does not touch them. Run the workflow on GitHub after changing the
 circuit settings (chip label, themes) in `.github/workflows/update-profile.yml`.
 
-README images use direct `raw.githubusercontent.com/.../main/assets/...` URLs
-instead of relative paths, so browsers skip GitHub's `/raw/` redirect and cards
-load more reliably. If you rename the account, repo or default branch, add a
-`"raw_base"` field to `profile.config.json` (for example
-`"https://raw.githubusercontent.com/<user>/<user>/main"`) and rerun the script.
+README images are served from **GitHub Pages** (`https://<user>.github.io/<user>/assets/...`),
+configured by `"asset_base"` in `profile.config.json`. This is deliberate:
+`raw.githubusercontent.com` intermittently returns `503 Backend.max_conn reached`
+when a profile loads a dozen SVG images at once, which made the circuit and cards
+appear broken. Pages is enabled on branch `main`, folder `/` — the workflow's
+pushes rebuild it automatically, and `.nojekyll` keeps the build static. If the
+account or repository is renamed, update `"asset_base"` accordingly. If you
+recreate the repo from scratch, enable **Settings → Pages → Deploy from a branch →
+`main` / `(root)`** once.
 
 ## What is in this repo
 
