@@ -15,6 +15,20 @@
  },
  "repos": [
   {
+   "name": "persian-latex-guide-and-examples",
+   "full_name": "Alireza-Jahanbakhshi/persian-latex-guide-and-examples",
+   "html_url": "https://github.com/Alireza-Jahanbakhshi/persian-latex-guide-and-examples",
+   "description": "A comprehensive guide and examples for using LaTeX with Persian font support. Learn how to start using LaTeX, create beautiful documents, and typeset Persian text effortlessly. Ideal for beginners and those seeking to enhance their typesetting skills in Persian.",
+   "homepage": null,
+   "language": "TeX",
+   "stargazers_count": 23,
+   "forks_count": 5,
+   "fork": false,
+   "private": false,
+   "pushed_at": "2025-03-12T12:38:52Z",
+   "topics": []
+  },
+  {
    "name": "Alireza-Jahanbakhshi",
    "full_name": "Alireza-Jahanbakhshi/Alireza-Jahanbakhshi",
    "html_url": "https://github.com/Alireza-Jahanbakhshi/Alireza-Jahanbakhshi",
@@ -25,7 +39,7 @@
    "forks_count": 0,
    "fork": false,
    "private": false,
-   "pushed_at": "2026-12-28T22:37:33Z",
+   "pushed_at": "2026-12-29T07:19:31Z",
    "topics": []
   },
   {
@@ -89,20 +103,6 @@
     "vscode",
     "vscode-extension"
    ]
-  },
-  {
-   "name": "persian-latex-guide-and-examples",
-   "full_name": "Alireza-Jahanbakhshi/persian-latex-guide-and-examples",
-   "html_url": "https://github.com/Alireza-Jahanbakhshi/persian-latex-guide-and-examples",
-   "description": "A comprehensive guide and examples for using LaTeX with Persian font support. Learn how to start using LaTeX, create beautiful documents, and typeset Persian text effortlessly. Ideal for beginners and those seeking to enhance their typesetting skills in Persian.",
-   "homepage": null,
-   "language": "TeX",
-   "stargazers_count": 22,
-   "forks_count": 5,
-   "fork": false,
-   "private": false,
-   "pushed_at": "2025-03-12T12:38:52Z",
-   "topics": []
   },
   {
    "name": "latex-resume-template",
