@@ -416,6 +416,7 @@
 <circle cx="978.1" cy="75.8" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <circle cx="978.1" cy="91.5" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <circle cx="978.1" cy="107.2" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
+<circle cx="978.1" cy="122.8" r="2.1" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
 <text x="156.0" y="199.5" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.2" fill="#84878c">6 active days  ·  longest streak 2d</text>
 <text x="861.9" y="199.5" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10" fill="#84878c">Less</text>
 <circle cx="896.65" cy="195.75" r="2.2" fill="#0a0b0d" stroke="#2a2d32" stroke-width="0.9"/>
